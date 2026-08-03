@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.Db.connect.Dto.RegisterCustomerRequest;
 import com.Db.connect.JPARepository.RdRepo;
 import com.Db.connect.Rd_user.Rdusers;
 import com.Db.connect.service.RdService;
@@ -30,9 +31,12 @@ public List<Rdusers> rduser(){
 	return lst;
 }
 @PostMapping("/save")
-public Rdusers saveUser( @Valid @RequestBody Rdusers user) {
-	return service.saveUser(user);
+public Rdusers saveUser(
+        @Valid @RequestBody RegisterCustomerRequest request) {
+
+    return service.saveUser(request);
 }
+
 @PutMapping("/update/{rid}")
 public Rdusers updateUser(@PathVariable(RID2) Integer rid,
                           @Valid @RequestBody Rdusers user) {

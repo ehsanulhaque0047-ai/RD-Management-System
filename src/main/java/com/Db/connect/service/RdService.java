@@ -1,17 +1,25 @@
 package com.Db.connect.service;
 import java.time.LocalDate;
 import java.util.List;
- 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.Db.connect.Dto.RdUserPassbookDTO;
+import com.Db.connect.Dto.RegisterCustomerRequest;
 import com.Db.connect.JPARepository.PrdRepo;
 import com.Db.connect.JPARepository.RdRepo;
 import com.Db.connect.Rd_user.Rdusers;
+import com.Db.connect.authuser.entity.AppUser;
+import com.Db.connect.authuser.entity.Role;
+import com.Db.connect.authuser.repository.AppUserRepository;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class RdService {
@@ -25,9 +33,50 @@ public class RdService {
     @Autowired
     private PrdRepo prdRepo;
     
+    @Autowired
+    private AppUserRepository appUserRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+    
+    @Autowired
+    private PassbookService passbookService;
 
     // Save RD user
-    public Rdusers saveUser(Rdusers user) {
+    @Transactional
+    public Rdusers saveUser(RegisterCustomerRequest request) {
+    	Rdusers user = new Rdusers();
+
+        // Validate Password & Confirm Password
+        if (!request.getPassword().equals(request.getConfirmPassword())) {
+            throw new RuntimeException("Password and Confirm Password do not match");
+        }
+    	Optional<AppUser> existingUser =
+    	        appUserRepository.findByUsername(request.getUsername());
+
+    	if (existingUser.isPresent()) {
+    	    throw new RuntimeException("Username already exists");
+    	    
+    	}
+    	user.setName(request.getName());
+    	user.setAddr(request.getAddr());
+    	user.setMob(request.getMob());
+    	user.setDob(request.getDob());
+    	user.setGender(request.getGender());
+    	user.setRdAmount(request.getRdAmount());
+    	user.setOccupation(request.getOccupation());
+    	user.setAccno(request.getAccno());
+    	user.setAdharno(request.getAdharno());
+    	user.setPanno(request.getPanno());
+    	user.setNomineeName(request.getNomineeName());
+    	user.setNomineeAdharno(request.getNomineeAdharno());
+    	user.setNpanno(request.getNpanno());
+    	user.setNaddr(request.getNaddr());
+    	user.setAgree(request.getAgree());
+
+    	user.setRddate(LocalDate.now());
+    	
+    	
 
         logger.info("Received request to create RD account for {}", user.getName());
 
@@ -42,6 +91,25 @@ public class RdService {
         }
 
         Rdusers savedUser = repo.save(user);
+        
+        AppUser appUser = new AppUser();
+        
+        
+
+        appUser.setUsername(request.getUsername());
+
+        appUser.setPassword(
+                passwordEncoder.encode(request.getPassword())
+        );
+
+        appUser.setRole(Role.USER);
+
+        appUser.setRdUser(savedUser);
+
+        appUserRepository.save(appUser);
+        
+     // NOW create first installment
+        passbookService.createFirstInstallment(savedUser);
 
         logger.info("RD account created successfully. RID={}", savedUser.getRid());
 

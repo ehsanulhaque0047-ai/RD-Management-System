@@ -44,8 +44,19 @@ public class Rdpassbooks {
 	    @Column(name = "late_day")
 	    private Integer lateDay;
 	    
+	    @Column(name = "installment_no")
+	    private Integer installmentNo;
+	    
 	   
-	    public Integer getPid() {
+	    public Integer getInstallmentNo() {
+			return installmentNo;
+		}
+
+		public void setInstallmentNo(Integer installmentNo) {
+			this.installmentNo = installmentNo;
+		}
+
+		public Integer getPid() {
 			return pid;
 		}
 
