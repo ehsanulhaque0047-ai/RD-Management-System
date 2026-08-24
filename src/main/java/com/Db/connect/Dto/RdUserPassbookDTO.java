@@ -1,17 +1,46 @@
- 
-	package com.Db.connect.Dto;
+ package com.Db.connect.Dto;
 
-	import java.time.LocalDate;
+import java.time.LocalDate;
 
-	public interface RdUserPassbookDTO {
+public interface RdUserPassbookDTO {
 
-	    String getName();
+    // =========================================
+    // CUSTOMER DETAILS
+    // =========================================
 
-	    String getAccno();
+    // Customer RID
+    Integer getRid();
 
-	    Double getRdAmount();
+    // Customer name
+    String getName();
 
-	    LocalDate getRddate();
+    // Customer account number
+    String getAccno();
 
-	}
 
+    // =========================================
+    // PASSBOOK DETAILS
+    // =========================================
+
+    // RD monthly amount
+    Double getRdAmount();
+
+    // Payment date
+    LocalDate getRddate();
+
+    // Passbook ID
+    Integer getPid();
+
+    // Installment number
+    Integer getInstallmentNo();
+
+    // Number of late days
+    Integer getLateDay();
+
+    // Fine amount
+    Double getFineAmt();
+
+    // 0 = Active
+    // 1 = Settled
+    Integer getFlag();
+}

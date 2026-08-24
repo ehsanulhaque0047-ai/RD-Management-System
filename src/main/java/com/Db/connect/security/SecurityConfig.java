@@ -1,4 +1,4 @@
-package com.Db.connect.security;
+ package com.Db.connect.security;
 
 import com.Db.connect.authuser.jwt.JwtAuthenticationFilter;
 
@@ -33,6 +33,9 @@ public class SecurityConfig {
 
                 // Disable CSRF for REST API
                 .csrf(csrf -> csrf.disable())
+
+                // Enable CORS
+                .cors(cors -> {})
 
                 // JWT = Stateless authentication
                 .sessionManagement(session ->

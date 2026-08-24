@@ -3,6 +3,7 @@ package com.Db.connect.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,11 +26,13 @@ public class RdControllers {
 	private static final String RID2 = "rid";// Constant for the PathVariable name to avoid repeating the string "rid"
 	@Autowired
 	private RdService service;
-@GetMapping("/data")
-public List<Rdusers> rduser(){
-	List<Rdusers> lst=service.findAll();
-	return lst;
-}
+	@GetMapping("/customer/rd")
+	public Rdusers getMyRdDetails(Authentication authentication) {
+
+	    String username = authentication.getName();
+
+	    return service.getMyRdDetails(username);
+	}
 @PostMapping("/save")
 public Rdusers saveUser(
         @Valid @RequestBody RegisterCustomerRequest request) {

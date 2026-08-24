@@ -151,8 +151,61 @@ public class RdService {
     }
 
     // Delete RD user
+    @Transactional
     public void deleteById(Integer rid) {
-        repo.deleteById(rid);
+
+        // =========================================
+        // STEP 1 - FIND CUSTOMER
+        // =========================================
+
+        Rdusers user = repo.findById(rid)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "RD User Not Found with RID: " + rid));
+
+
+        // =========================================
+        // STEP 2 - DELETE PASSBOOK RECORDS
+        // =========================================
+
+        // Find all installments belonging to this customer
+        List<com.Db.connect.Rd_user.Rdpassbooks> passbooks =
+                prdRepo.findByRduser(user);
+
+        // Delete all passbook records first
+        prdRepo.deleteAll(passbooks);
+
+
+        // =========================================
+        // STEP 3 - DELETE APP USER / LOGIN ACCOUNT
+        // =========================================
+
+        // Find the login account connected to this RD customer
+        Optional<AppUser> appUser =
+                appUserRepository.findByRdUser(user);
+
+        // Delete login account if it exists
+        if (appUser.isPresent()) {
+
+            appUserRepository.delete(appUser.get());
+        }
+
+
+        // =========================================
+        // STEP 4 - DELETE RD CUSTOMER
+        // =========================================
+
+        repo.delete(user);
+
+
+        // =========================================
+        // DELETE CONFIRMATION
+        // =========================================
+
+        logger.info(
+                "RD customer deleted successfully. RID={}",
+                rid
+        );
     }
 
     public List<Rdusers> getAllUsers() {
@@ -161,5 +214,12 @@ public class RdService {
 
     public List<RdUserPassbookDTO> getPassbookDetails() {
         return prdRepo.getPassbookDetails();
+    }
+    public Rdusers getMyRdDetails(String username) {
+
+        AppUser appUser = appUserRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return appUser.getRdUser();
     }
 }
