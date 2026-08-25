@@ -1,25 +1,28 @@
- package com.Db.connect.security;
+package com.Db.connect.security;
 
-import com.Db.connect.authuser.jwt.JwtAuthenticationFilter;
+import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.Db.connect.authuser.jwt.JwtAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
 
+    // JWT filter used to read and validate Bearer tokens.
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
@@ -30,30 +33,34 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-
-                // Disable CSRF for REST API
+                // REST API + JWT: CSRF is not needed.
                 .csrf(csrf -> csrf.disable())
 
-                // Enable CORS
-                .cors(cors -> {})
+                // Enable CORS using the configuration below.
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-                // JWT = Stateless authentication
+                // JWT authentication is stateless.
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
 
-                // Authorization
+                // =========================================
+                // AUTHORIZATION
+                // =========================================
                 .authorizeHttpRequests(auth -> auth
 
-                        // =========================
-                        // PUBLIC
-                        // =========================
+                        // Allow browser CORS preflight requests.
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                        // Public authentication endpoints.
                         .requestMatchers("/auth/**").permitAll()
+
+                        // Public RD save endpoint.
                         .requestMatchers("/save").permitAll()
 
-                        // Swagger
+                        // Public Swagger endpoints.
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
@@ -62,9 +69,7 @@ public class SecurityConfig {
                                 "/webjars/**"
                         ).permitAll()
 
-                        // =========================
-                        // ADMIN ONLY
-                        // =========================
+                        // ADMIN-only endpoints.
                         .requestMatchers(
                                 "/data",
                                 "/all",
@@ -73,17 +78,15 @@ public class SecurityConfig {
                                 "/admin/**"
                         ).hasRole("ADMIN")
 
-                        // =========================
-                        // USER + ADMIN
-                        // =========================
+                        // USER and ADMIN can access customer endpoints.
                         .requestMatchers("/customer/**")
                         .hasAnyRole("USER", "ADMIN")
 
-                        // Everything else
+                        // Everything else requires authentication.
                         .anyRequest().authenticated()
                 )
 
-                // Add JWT filter
+                // Run JWT authentication before username/password filter.
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
@@ -92,11 +95,70 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // =========================================
+    // CORS CONFIGURATION
+    // =========================================
+    /*
+     * Frontend:
+     * https://rd-management-system-1.onrender.com
+     *
+     * Backend:
+     * https://rd-management-system.onrender.com
+     *
+     * Because these are different origins, the backend
+     * must explicitly allow the frontend origin.
+     */
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        // Allow the deployed React frontend.
+        configuration.setAllowedOrigins(Arrays.asList(
+                "https://rd-management-system-1.onrender.com"
+        ));
+
+        // HTTP methods used by the frontend.
+        configuration.setAllowedMethods(Arrays.asList(
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "PATCH",
+                "OPTIONS"
+        ));
+
+        // Headers used by Axios and JWT.
+        configuration.setAllowedHeaders(Arrays.asList(
+                "Authorization",
+                "Content-Type",
+                "Accept"
+        ));
+
+        // JWT is sent in Authorization header, not cookies.
+        configuration.setAllowCredentials(false);
+
+        // Apply CORS rules to every endpoint.
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    // =========================================
+    // PASSWORD ENCODER
+    // =========================================
+
     @Bean
     public PasswordEncoder passwordEncoder() {
-
         return new BCryptPasswordEncoder();
     }
+
+    // =========================================
+    // AUTHENTICATION MANAGER
+    // =========================================
 
     @Bean
     public AuthenticationManager authenticationManager(

@@ -1,4 +1,4 @@
-package com.Db.connect.authuser.entity;
+ package com.Db.connect.authuser.entity;
 
 import com.Db.connect.Rd_user.Rdusers;
 
@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -20,12 +21,19 @@ import jakarta.validation.constraints.Size;
 @Table(name = "app_users")
 public class AppUser {
 
-    // Primary key of app_users table
+    // =========================================
+    // PRIMARY KEY
+    // =========================================
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // Login username
+    // =========================================
+    // USERNAME
+    // =========================================
+
+    // Username used for login.
     @NotBlank(message = "Username is required")
     @Size(
         min = 4,
@@ -35,22 +43,33 @@ public class AppUser {
     @Column(nullable = false, unique = true)
     private String username;
 
-    // Encrypted password
+    // =========================================
+    // PASSWORD
+    // =========================================
+
+    // Password is stored as a BCrypt hash.
     @Size(min = 60, max = 100)
     @Column(nullable = false)
     private String password;
 
-    // User role: ADMIN or USER
+    // =========================================
+    // ROLE
+    // =========================================
+
+    // Database stores ADMIN or USER as text.
     @NotNull(message = "Role is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
 
+    // =========================================
+    // RD CUSTOMER RELATIONSHIP
+    // =========================================
+
     /*
-     * Relationship with RD customer.
+     * USER can be connected to an RD customer.
      *
-     * USER  -> can have an RD customer
-     * ADMIN -> does not need an RD customer
+     * ADMIN does not need an RD customer.
      *
      * Therefore rid is allowed to be NULL.
      */
@@ -58,8 +77,9 @@ public class AppUser {
     @JoinColumn(name = "rid", nullable = true)
     private Rdusers rdUser;
 
-
-    // ================= GETTERS & SETTERS =================
+    // =========================================
+    // GETTERS & SETTERS
+    // =========================================
 
     public String getUsername() {
         return username;
