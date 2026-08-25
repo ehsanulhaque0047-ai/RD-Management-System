@@ -1,0 +1,134 @@
+/* ===========================
+   Page
+=========================== */
+
+body {
+  background: #eef3f8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+.dashboard-title {
+  background: linear-gradient(90deg, #1a237e, #1976d2);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.dashboard-card {
+  border: none;
+  border-radius: 18px;
+  color: white;
+  overflow: hidden;
+  transition: 0.35s;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-card .card-body {
+  padding: 22px;
+}
+
+.dashboard-card h2 {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.dashboard-card h4 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.card-icon {
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+.dashboard-card svg {
+  margin-top: 20px;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.dashboard-table {
+  width: 98%;
+  margin: 35px auto;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-table table {
+  margin: 0;
+}
+
+.dashboard-table thead {
+  background: linear-gradient(90deg, #283593, #1976d2);
+}
+
+.dashboard-table thead th {
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 17px;
+  border: none;
+}
+
+.dashboard-table tbody td {
+  text-align: center;
+  padding: 14px;
+  vertical-align: middle;
+}
+
+.dashboard-table tbody tr:nth-child(even) {
+  background: #f7fbff;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #d9ecff;
+  transition: 0.3s;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 28px;
+    margin: 15px;
+  }
+
+  .dashboard-card h2 {
+    font-size: 30px;
+  }
+
+  .dashboard-card h4 {
+    font-size: 18px;
+  }
+
+  .dashboard-table {
+    width: 100%;
+  }
+}

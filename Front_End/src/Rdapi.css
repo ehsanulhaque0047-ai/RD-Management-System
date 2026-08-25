@@ -1,0 +1,126 @@
+/* ===========================
+   Page
+=========================== */
+
+body {
+  background: #eef4fb;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===========================
+   Form Container
+=========================== */
+
+form {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+/* ===========================
+   Labels
+=========================== */
+
+.form-label {
+  font-weight: 600;
+  color: #0d47a1;
+  margin-bottom: 8px;
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+.form-control,
+.form-select {
+  height: 48px;
+  border-radius: 10px;
+  border: 2px solid #d9e3f0;
+  transition: 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 8px rgba(25, 118, 210, 0.25);
+}
+
+/* Textarea */
+
+textarea.form-control {
+  height: 100px;
+  resize: none;
+}
+
+/* ===========================
+   Checkbox
+=========================== */
+
+.form-check {
+  margin-top: 10px;
+}
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.form-check-label {
+  font-weight: 600;
+  color: #444;
+}
+
+/* ===========================
+   Submit Button
+=========================== */
+
+.submit-btn {
+  width: 220px;
+  height: 50px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #1565c0, #42a5f5);
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(21, 101, 192, 0.25);
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(21, 101, 192, 0.35);
+}
+
+/* ===========================
+   Grid Spacing
+=========================== */
+
+.row {
+  row-gap: 10px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+  form {
+    width: 95%;
+    padding: 20px;
+  }
+
+  form::before {
+    font-size: 26px;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}

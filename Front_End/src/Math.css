@@ -1,0 +1,201 @@
+/* ===========================
+   Page
+=========================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #eef3f9;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.math-container {
+  width: 700px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+.math-container h1:first-child {
+  text-align: center;
+  color: #1565c0;
+  margin-bottom: 30px;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+/* ===========================
+   Labels
+=========================== */
+
+.math-container label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+.math-container input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #d6e4f5;
+  border-radius: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.math-container input:focus {
+  outline: none;
+  border-color: #1565c0;
+  box-shadow: 0 0 10px rgba(21, 101, 192, 0.25);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.math-container button {
+  background: linear-gradient(90deg, #1565c0, #42a5f5);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.math-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(21, 101, 192, 0.3);
+}
+
+/* Greet Button */
+
+.math-container > button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* ===========================
+   Operation Buttons
+=========================== */
+
+.btn-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* ===========================
+   Result
+=========================== */
+
+.math-container h2 {
+  text-align: center;
+  margin-top: 30px;
+  color: #2e7d32;
+  font-size: 30px;
+}
+
+/* ===========================
+   Counter
+=========================== */
+
+.counter {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.counter button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.counter h1 {
+  color: #1565c0;
+  font-size: 50px;
+}
+
+/* ===========================
+   Formula Box
+=========================== */
+
+.formula-box {
+  margin-top: 40px;
+  background: #f8fbff;
+  border-left: 6px solid #1565c0;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.formula-box h3 {
+  color: #1565c0;
+  margin-bottom: 15px;
+}
+
+.formula-box p {
+  margin: 10px 0;
+  font-size: 17px;
+  color: #444;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+  .math-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .btn-group {
+    grid-template-columns: 1fr;
+  }
+
+  .counter {
+    flex-direction: column;
+  }
+
+  .counter button {
+    width: 55px;
+    height: 55px;
+  }
+
+  .counter h1 {
+    font-size: 38px;
+  }
+
+  .math-container h1:first-child {
+    font-size: 28px;
+  }
+
+  .math-container h2 {
+    font-size: 24px;
+  }
+}

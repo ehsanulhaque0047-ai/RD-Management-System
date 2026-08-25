@@ -1,0 +1,167 @@
+/* =========================================
+    ADMIN DASHBOARD
+ ========================================= */
+
+.admin-customer-page {
+  min-height: 100vh;
+  padding: 55px 35px;
+  background: linear-gradient(135deg, #eef4ff, #f8fafc);
+}
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.admin-customer-page h1 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #172033;
+  letter-spacing: 0.5px;
+  margin-bottom: 45px !important;
+}
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.admin-customer-page .card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px 28px !important;
+  min-height: 245px;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  overflow: hidden;
+}
+
+/* Top decorative line */
+
+.admin-customer-page .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #0d6efd;
+}
+
+/* Different colors for cards */
+
+.admin-customer-page .col-md-4:nth-child(2) .card::before {
+  background: #198754;
+}
+
+.admin-customer-page .col-md-4:nth-child(3) .card::before {
+  background: #ffc107;
+}
+
+/* Hover */
+
+.admin-customer-page .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.14);
+  border-color: #cbd5e1;
+}
+
+/* =========================================
+   CARD HEADINGS
+========================================= */
+
+.admin-customer-page .card h4 {
+  font-size: 25px;
+  font-weight: 650;
+  color: #172033;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.admin-customer-page .card p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #64748b;
+  min-height: 55px;
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.admin-customer-page .card .btn {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: none;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Customer button */
+
+.admin-customer-page .card .btn-primary {
+  background: #0d6efd;
+}
+
+/* Passbook button */
+
+.admin-customer-page .col-md-4:nth-child(2) .btn-primary {
+  background: #198754;
+}
+
+/* Loan button */
+
+.admin-customer-page .card .btn-warning {
+  background: #ffc107;
+  color: #171717;
+}
+
+/* Button hover */
+
+.admin-customer-page .card .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .admin-customer-page {
+    padding: 35px 15px;
+  }
+
+  .admin-customer-page h1 {
+    font-size: 32px;
+    margin-bottom: 30px !important;
+  }
+
+  .admin-customer-page .card {
+    min-height: auto;
+    padding: 28px 22px !important;
+  }
+
+  .admin-customer-page .card h4 {
+    font-size: 22px;
+  }
+
+  .admin-customer-page .card p {
+    font-size: 16px;
+  }
+}

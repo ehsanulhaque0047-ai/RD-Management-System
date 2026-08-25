@@ -1,0 +1,594 @@
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.resume-container {
+  min-height: 100vh;
+  padding: 30px 35px 60px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(124, 58, 237, 0.14),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(14, 165, 233, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #020617, #071126, #030712);
+
+  color: #f8fafc;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.resume-header {
+  max-width: 1450px;
+
+  margin: 0 auto 20px;
+
+  padding: 30px 35px 40px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    rgba(8, 15, 40, 0.96),
+    rgba(3, 15, 35, 0.96)
+  );
+
+  border: 1px solid #8b5cf6;
+
+  border-right-color: #06b6d4;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 35px rgba(124, 58, 237, 0.12),
+    inset 0 0 30px rgba(14, 165, 233, 0.03);
+}
+
+/* Name */
+
+.resume-header h1 {
+  margin: 0;
+
+  font-size: 58px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #ffffff;
+}
+
+/* Job title */
+
+.resume-header h2 {
+  margin: 8px 0 28px;
+
+  font-size: 27px;
+
+  font-weight: 600;
+
+  background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7);
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient line */
+
+.resume-header h2::after {
+  content: "";
+
+  display: block;
+
+  width: 110px;
+
+  height: 3px;
+
+  margin: 18px auto 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(90deg, #06b6d4, #6366f1, #a855f7);
+
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-info {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.contact-info span {
+  padding: 12px 24px;
+
+  border-radius: 35px;
+
+  background: rgba(15, 23, 42, 0.8);
+
+  border: 1px solid rgba(71, 85, 105, 0.8);
+
+  color: #e2e8f0;
+
+  font-size: 15px;
+
+  transition: all 0.3s ease;
+}
+
+.contact-info span:hover {
+  transform: translateY(-3px);
+
+  border-color: #38bdf8;
+
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.resume-container section {
+  max-width: 1450px;
+
+  margin: 16px auto;
+
+  padding: 30px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(8, 17, 38, 0.94),
+    rgba(5, 15, 32, 0.94)
+  );
+
+  border: 1px solid rgba(51, 65, 85, 0.8);
+
+  border-radius: 12px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  transition: 0.3s ease;
+}
+
+.resume-container section:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+
+  box-shadow: 0 10px 35px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.resume-container h3 {
+  position: relative;
+
+  margin: 0 0 25px;
+
+  padding-left: 22px;
+
+  font-size: 27px;
+
+  font-weight: 600;
+
+  color: #f8fafc;
+
+  letter-spacing: 0.5px;
+}
+
+/* Vertical neon line */
+
+.resume-container h3::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 3px;
+
+  width: 5px;
+
+  height: 30px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(180deg, #38bdf8, #6366f1);
+
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+}
+
+/* Small line */
+
+.resume-container h3::after {
+  content: "";
+
+  display: block;
+
+  width: 55px;
+
+  height: 3px;
+
+  margin-top: 10px;
+
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.resume-container p {
+  margin: 8px 0;
+
+  color: #cbd5e1;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+/* =========================================
+   SKILLS GRID
+========================================= */
+
+.skills-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 0 15px;
+}
+
+/* Skill Card */
+
+.skills-grid div {
+  min-height: 85px;
+
+  padding: 18px 20px;
+
+  display: block;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(20, 31, 52, 0.95),
+    rgba(15, 23, 42, 0.95)
+  );
+
+  border: 1px solid rgba(51, 65, 85, 0.85);
+
+  color: #cbd5e1;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Skill Hover */
+
+.skills-grid div:hover {
+  transform: translateY(-5px);
+
+  border-color: #6366f1;
+
+  box-shadow: 0 0 22px rgba(99, 102, 241, 0.18);
+}
+
+/* Skill Heading */
+
+.skills-grid strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  color: #a855f7;
+}
+
+/* Individual Skill Colors */
+
+.skills-grid div:nth-child(1) {
+  border-top: 2px solid #a855f7;
+}
+
+.skills-grid div:nth-child(1) strong {
+  color: #a855f7;
+}
+
+.skills-grid div:nth-child(2) {
+  border-top: 2px solid #22c55e;
+}
+
+.skills-grid div:nth-child(2) strong {
+  color: #22c55e;
+}
+
+.skills-grid div:nth-child(3) {
+  border-top: 2px solid #0ea5e9;
+}
+
+.skills-grid div:nth-child(3) strong {
+  color: #0ea5e9;
+}
+
+.skills-grid div:nth-child(4) {
+  border-top: 2px solid #facc15;
+}
+
+.skills-grid div:nth-child(4) strong {
+  color: #facc15;
+}
+
+.skills-grid div:nth-child(5) {
+  border-top: 2px solid #f97316;
+}
+
+.skills-grid div:nth-child(5) strong {
+  color: #f97316;
+}
+
+.skills-grid div:nth-child(6) {
+  border-top: 2px solid #14b8a6;
+}
+
+.skills-grid div:nth-child(6) strong {
+  color: #14b8a6;
+}
+
+.skills-grid div:nth-child(7) {
+  border-top: 2px solid #ec4899;
+}
+
+.skills-grid div:nth-child(7) strong {
+  color: #ec4899;
+}
+
+.skills-grid div:nth-child(8) {
+  border-top: 2px solid #8b5cf6;
+}
+
+.skills-grid div:nth-child(8) strong {
+  color: #8b5cf6;
+}
+
+.skills-grid div:nth-child(9) {
+  border-top: 2px solid #06b6d4;
+}
+
+.skills-grid div:nth-child(9) strong {
+  color: #06b6d4;
+}
+
+/* =========================================
+   PROJECT
+========================================= */
+
+.project {
+  padding: 25px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.96),
+    rgba(8, 17, 38, 0.96)
+  );
+
+  border: 1px solid rgba(51, 65, 85, 0.85);
+
+  border-left: 4px solid #8b5cf6;
+
+  transition: 0.3s ease;
+}
+
+.project:hover {
+  transform: translateY(-4px);
+
+  border-left-color: #38bdf8;
+
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+}
+
+.project h4 {
+  margin: 0 0 10px;
+
+  font-size: 23px;
+
+  color: #ffffff;
+}
+
+.project p strong {
+  color: #38bdf8;
+}
+
+.project ul {
+  margin: 15px 0 0;
+
+  padding-left: 22px;
+}
+
+.project li {
+  margin-bottom: 10px;
+
+  color: #cbd5e1;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+/* =========================================
+   EXPERIENCE
+========================================= */
+
+.experience {
+  padding: 25px;
+
+  border-radius: 12px;
+
+  background: rgba(15, 23, 42, 0.75);
+
+  border: 1px solid rgba(51, 65, 85, 0.85);
+
+  border-left: 4px solid #22c55e;
+}
+
+.experience h4 {
+  margin: 0 0 10px;
+
+  font-size: 21px;
+
+  color: #ffffff;
+}
+
+.experience ul {
+  margin-top: 15px;
+
+  padding-left: 22px;
+}
+
+.experience li {
+  margin-bottom: 8px;
+
+  color: #cbd5e1;
+
+  line-height: 1.7;
+}
+
+/* =========================================
+   EDUCATION
+========================================= */
+
+.education {
+  padding: 25px;
+
+  border-radius: 12px;
+
+  background: rgba(15, 23, 42, 0.75);
+
+  border: 1px solid rgba(51, 65, 85, 0.85);
+
+  border-left: 4px solid #a855f7;
+}
+
+.education h4 {
+  margin: 0 0 8px;
+
+  font-size: 21px;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   ADDITIONAL KNOWLEDGE
+========================================= */
+
+.resume-container section:last-child {
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resume-header h1 {
+    font-size: 48px;
+  }
+
+  .contact-info {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .resume-container {
+    padding: 15px;
+  }
+
+  .resume-header {
+    padding: 30px 15px;
+  }
+
+  .resume-header h1 {
+    font-size: 36px;
+  }
+
+  .resume-header h2 {
+    font-size: 20px;
+  }
+
+  .contact-info {
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+  .contact-info span {
+    width: 90%;
+  }
+
+  .resume-container section {
+    padding: 22px 18px;
+  }
+
+  .resume-container h3 {
+    font-size: 22px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+
+    padding: 0;
+  }
+
+  .skills-grid div {
+    font-size: 14px;
+  }
+
+  .project,
+  .experience,
+  .education {
+    padding: 20px;
+  }
+}

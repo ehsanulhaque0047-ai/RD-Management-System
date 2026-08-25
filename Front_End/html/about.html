@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <table className="table table-bordered table-hover">
+      <thead>
+        //table heading
+        <tr>
+          //table row
+          <th>State</th>
+          <th>Indian Cases</th>
+          <th>Foreign Cases</th>
+          <th>Discharged</th>
+          <th>Deaths</th>
+          <th>Total Confirmed</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        //contains the actual data {regional.map((item, index) => (
+        <tr key="{index}">
+          <td>{item.loc}</td>
+          <td>{item.confirmedCasesIndian}</td>
+          <td>{item.confirmedCasesForeign}</td>
+          <td>{item.discharged}</td>
+          <td>{item.deaths}</td>
+          <td>{item.totalConfirmed}</td>
+        </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>hello this about me</p>
+  </body>
+</html>

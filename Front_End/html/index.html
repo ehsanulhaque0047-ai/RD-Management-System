@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Hello this is heading</h1>
+    <a href="index.html">Home</a>
+
+    <a href="about.html">About</a>
+
+    <a href="contact.html">Contact</a>
+    <p id="count">0</p>
+
+    <button onclick="increase()">+</button>
+
+    <script>
+      let n = 0;
+
+      function increase() {
+        n++;
+        document.getElementById("count").innerHTML = n;
+      }
+    </script>
+    <input type="text" id="name" onkeyup="showName()" />
+
+    <h2 id="result"></h2>
+
+    <script>
+      function showName() {
+        // 1. Find the input element
+        let input = document.getElementById("name");
+
+        // 2. Get the text inside the input
+        let value = input.value;
+
+        // 3. Update the <h2>
+        document.getElementById("result").innerHTML = value;
+      }
+    </script>
+  </body>
+</html>
