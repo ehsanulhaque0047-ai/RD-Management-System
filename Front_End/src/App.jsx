@@ -1,3 +1,7 @@
+// =========================================
+// IMPORT PAGES
+// =========================================
+
 import NavScrollBar from "./NavScrollBar";
 
 import Home from "./Home";
@@ -15,12 +19,24 @@ import AdminCustomers from "./AdminCustomers";
 import AdminPassbooks from "./AdminPassbooks";
 import AdminLoanEligibility from "./AdminLoanEligibility";
 
-import ProtectedRoute from "./auth/ProtectedRoute";
-
-import { Routes, Route } from "react-router-dom";
-
 import MyRdDetails from "./MyRdDetails";
 import MyPassbook from "./MyPassbook";
+
+// =========================================
+// PROTECTED ROUTE
+// =========================================
+
+import ProtectedRoute from "./auth/ProtectedRoute";
+
+// =========================================
+// REACT ROUTER
+// =========================================
+
+import { Routes, Route, Navigate } from "react-router-dom";
+
+// =========================================
+// APP COMPONENT
+// =========================================
 
 export default function App() {
   return (
@@ -31,26 +47,53 @@ export default function App() {
 
       <NavScrollBar />
 
+      {/* ========================================= */}
+      {/* ALL APPLICATION ROUTES */}
+      {/* ========================================= */}
+
       <Routes>
+        {/* ========================================= */}
+        {/* ROOT ROUTE */}
+        {/* ========================================= */}
+
+        {/*
+          When the website is opened at "/",
+          redirect the user to the Home page.
+        */}
+
+        <Route path="/" element={<Navigate to="/home" replace />} />
+
         {/* ========================================= */}
         {/* PUBLIC ROUTES */}
         {/* ========================================= */}
 
+        {/* Home */}
         <Route path="/home" element={<Home />} />
 
+        {/* About */}
         <Route path="/about" element={<About />} />
 
+        {/* Math */}
         <Route path="/Math" element={<Math />} />
 
+        {/* Dashboard */}
         <Route path="/Dashboard" element={<Dashboard />} />
 
+        {/* RD Registration */}
         <Route path="/Rdapi" element={<Rdapi />} />
 
+        {/* Login */}
         <Route path="/login" element={<Login />} />
 
         {/* ========================================= */}
         {/* USER DASHBOARD */}
         {/* ========================================= */}
+
+        {/*
+          ProtectedRoute checks whether the user
+          is authenticated before displaying
+          the User Dashboard.
+        */}
 
         <Route
           path="/user"
@@ -142,6 +185,17 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* ========================================= */}
+        {/* UNKNOWN ROUTE */}
+        {/* ========================================= */}
+
+        {/*
+          Any URL that does not match an existing
+          route will redirect to the Home page.
+        */}
+
+        <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
     </>
   );
