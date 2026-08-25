@@ -1,7 +1,9 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext";
+
+// Central Axios configuration
+import api from "./api/axiosConfig";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -17,14 +19,16 @@ export default function Login() {
     setError("");
 
     try {
-      const response = await axios.post("http://localhost:8080/auth/login", {
+      // Login request goes through the central Axios configuration
+      // Base URL comes from .env
+      const response = await api.post("/auth/login", {
         username: username,
         password: password,
       });
 
       const token = response.data.token;
 
-      // JWT payload
+      // Decode JWT payload
       const payload = JSON.parse(atob(token.split(".")[1]));
 
       const role = payload.role;
@@ -58,6 +62,7 @@ export default function Login() {
             <h2 className="text-center mb-4">RD System Login</h2>
 
             <form onSubmit={handleLogin}>
+              {/* Username */}
               <div className="mb-3">
                 <label className="form-label">Username</label>
 
@@ -71,6 +76,7 @@ export default function Login() {
                 />
               </div>
 
+              {/* Password */}
               <div className="mb-3">
                 <label className="form-label">Password</label>
 
@@ -84,8 +90,10 @@ export default function Login() {
                 />
               </div>
 
+              {/* Error message */}
               {error && <div className="alert alert-danger">{error}</div>}
 
+              {/* Login button */}
               <button type="submit" className="btn btn-primary w-100">
                 Login
               </button>

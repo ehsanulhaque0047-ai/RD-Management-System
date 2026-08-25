@@ -1,13 +1,24 @@
 import { useState } from "react";
-import axios from "axios";
+
+// Central Axios configuration
+// Backend URL comes from the .env file
+import api from "./api/axiosConfig";
 
 export default function AdminLoanEligibility() {
+  // =========================================
+  // STATE
+  // =========================================
+
+  // Customer RID entered by admin
   const [rid, setRid] = useState("");
 
+  // Successful eligibility result
   const [message, setMessage] = useState("");
 
+  // Error message
   const [error, setError] = useState("");
 
+  // Get JWT token from browser storage
   const token = localStorage.getItem("token");
 
   // =========================================
@@ -15,6 +26,7 @@ export default function AdminLoanEligibility() {
   // =========================================
 
   const checkEligibility = async () => {
+    // Make sure admin entered an RID
     if (!rid) {
       setError("Please enter RID.");
 
@@ -23,33 +35,40 @@ export default function AdminLoanEligibility() {
 
     try {
       /*
-       * We will connect this to an ADMIN
-       * backend endpoint.
+       * ADMIN loan eligibility API
        *
-       * This endpoint will be added next
-       * because our current loan API uses
-       * the logged-in USER's JWT.
+       * We use the central Axios configuration.
+       *
+       * The backend URL is taken from .env
+       * instead of writing localhost:8080 here.
        */
 
-      const response = await axios.get(
-        `http://localhost:8080/admin/loan-eligibility/${rid}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await api.get(`/admin/loan-eligibility/${rid}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
+      // Store successful result
       setMessage(response.data);
+
+      // Clear previous error
       setError("");
     } catch (error) {
+      // Display error in console
       console.log(error);
 
+      // Clear previous result
       setMessage("");
 
+      // Display error message
       setError("Unable to check loan eligibility.");
     }
   };
+
+  // =========================================
+  // UI
+  // =========================================
 
   return (
     <div className="container mt-5">
@@ -57,6 +76,10 @@ export default function AdminLoanEligibility() {
 
       <div className="card shadow p-4">
         <h4>Check Customer Eligibility</h4>
+
+        {/* ========================================= */}
+        {/* RID INPUT + CHECK BUTTON */}
+        {/* ========================================= */}
 
         <div className="input-group mt-3">
           <input
@@ -72,11 +95,15 @@ export default function AdminLoanEligibility() {
           </button>
         </div>
 
-        {/* ERROR */}
+        {/* ========================================= */}
+        {/* ERROR MESSAGE */}
+        {/* ========================================= */}
 
         {error && <div className="alert alert-danger mt-4">{error}</div>}
 
-        {/* RESULT */}
+        {/* ========================================= */}
+        {/* ELIGIBILITY RESULT */}
+        {/* ========================================= */}
 
         {message && (
           <div className="alert alert-info mt-4">

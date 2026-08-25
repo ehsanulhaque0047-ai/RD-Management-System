@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+
+// Central Axios configuration
+// The backend URL comes from .env
+import api from "./api/axiosConfig";
 
 export default function MyPassbook() {
   // =========================================
@@ -21,7 +24,7 @@ export default function MyPassbook() {
   // Store payment / withdrawal processing state
   const [processing, setProcessing] = useState(false);
 
-  // Store the early withdrawal result for the demo
+  // Store the early withdrawal result
   const [withdrawalMessage, setWithdrawalMessage] = useState("");
 
   // =========================================
@@ -99,18 +102,16 @@ export default function MyPassbook() {
     try {
       setLoading(true);
 
-      // Get JWT token
+      // Get JWT token from browser storage
       const token = localStorage.getItem("token");
 
-      // Call customer passbook API
-      const response = await axios.get(
-        "http://localhost:8080/customer/passbook",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      // Call Spring Boot customer passbook API
+      // Base URL comes automatically from axiosConfig.js
+      const response = await api.get("/customer/passbook", {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       console.log("My Passbook:", response.data);
 
@@ -142,15 +143,12 @@ export default function MyPassbook() {
       // Get JWT token
       const token = localStorage.getItem("token");
 
-      // Call loan eligibility API
-      const response = await axios.get(
-        "http://localhost:8080/customer/loan-eligibility",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      // Call Spring Boot loan eligibility API
+      const response = await api.get("/customer/loan-eligibility", {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       console.log("Loan Eligibility:", response.data);
 
@@ -170,22 +168,16 @@ export default function MyPassbook() {
   // =========================================
   // RAZORPAY PAYMENT
   // =========================================
-  //
-  // IMPORTANT:
-  //
-  // This function does NOT directly call:
-  //
-  // /installment/pay/{rid}
-  //
-  // Instead:
-  //
-  // 1. Create Razorpay order
-  // 2. Open Razorpay Checkout
-  // 3. Receive payment response
-  //
-  // We will add server-side payment verification
-  // in the next backend step.
-  // =========================================
+
+  /*
+   * Payment flow:
+   *
+   * 1. Create Razorpay order through Spring Boot
+   * 2. Open Razorpay Checkout
+   * 3. Receive payment response
+   * 4. Send payment details to backend
+   * 5. Backend verifies the payment
+   */
 
   const handlePayInstallment = async () => {
     // -----------------------------------------
@@ -232,11 +224,13 @@ export default function MyPassbook() {
       // CREATE RAZORPAY ORDER
       // -----------------------------------------
 
-      const response = await axios.post(
-        `http://localhost:8080/payment/create-order/${rid}`,
+      // IMPORTANT:
+      // We now use api.post().
+      // The base URL comes from .env.
 
+      const response = await api.post(
+        `/payment/create-order/${rid}`,
         {},
-
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -248,13 +242,6 @@ export default function MyPassbook() {
 
       // -----------------------------------------
       // BACKEND CURRENTLY RETURNS STRING
-      // -----------------------------------------
-      //
-      // Example:
-      //
-      // "{\"amount\":300000,\"id\":\"order_xxx\",...}"
-      //
-      // Convert it into JavaScript object.
       // -----------------------------------------
 
       let order = response.data;
@@ -294,32 +281,22 @@ export default function MyPassbook() {
 
       const options = {
         // ---------------------------------------
-        // YOUR RAZORPAY TEST KEY ID
+        // RAZORPAY TEST KEY ID
         // ---------------------------------------
-        //
-        // Put your Razorpay TEST API KEY ID here.
-        //
-        // Example:
-        //
-        // rzp_test_xxxxxxxxxxxxx
-        //
-        // IMPORTANT:
-        // NEVER put your Razorpay SECRET here.
-        // The SECRET must stay in Spring Boot backend.
-        // ---------------------------------------
+
+        // Public Razorpay TEST Key ID.
+        // NEVER put the Razorpay SECRET here.
+        // Secret remains inside Spring Boot.
 
         key: "rzp_test_TTpjYYOsenltL9",
 
         // ---------------------------------------
         // AMOUNT
         // ---------------------------------------
-        //
+
         // Razorpay amount is in paise.
-        //
         // Example:
-        //
         // 300000 paise = ₹3000
-        // ---------------------------------------
 
         amount: order.amount,
 
@@ -332,70 +309,36 @@ export default function MyPassbook() {
         // ---------------------------------------
         // RAZORPAY ORDER ID
         // ---------------------------------------
-        //
-        // This order ID is created by our
-        // Spring Boot backend.
-        // ---------------------------------------
 
         order_id: razorpayOrderId,
 
         // =======================================
-        // PAYMENT METHOD DISPLAY CONFIGURATION
-        // =======================================
-        //
-        // We are telling Razorpay Checkout
-        // which payment methods we want to show.
-        //
-        // For our TEST/DEMO project we want:
-        //
-        // UPI
-        // Card
-        // Netbanking
-        // Wallet
-        //
-        // IMPORTANT:
-        // This does NOT create a fake payment.
-        // It only controls the methods displayed
-        // by Razorpay Checkout.
+        // PAYMENT METHOD DISPLAY
         // =======================================
 
         config: {
           display: {
             blocks: {
               payment_methods: {
-                // Name displayed for this group
                 name: "Payment Methods",
 
-                // Payment methods to display
                 instruments: [
-                  // -------------------------------
                   // UPI
-                  // -------------------------------
-
                   {
                     method: "upi",
                   },
 
-                  // -------------------------------
                   // CARD
-                  // -------------------------------
-
                   {
                     method: "card",
                   },
 
-                  // -------------------------------
                   // NETBANKING
-                  // -------------------------------
-
                   {
                     method: "netbanking",
                   },
 
-                  // -------------------------------
                   // WALLET
-                  // -------------------------------
-
                   {
                     method: "wallet",
                   },
@@ -403,11 +346,8 @@ export default function MyPassbook() {
               },
             },
 
-            // Display our custom payment-method block
             sequence: ["block.payment_methods"],
 
-            // Hide Razorpay's default payment blocks
-            // so our selected methods are displayed.
             preferences: {
               show_default_blocks: false,
             },
@@ -425,10 +365,6 @@ export default function MyPassbook() {
         // ---------------------------------------
         // PREFILL CUSTOMER DETAILS
         // ---------------------------------------
-        //
-        // We can add actual customer information
-        // later if your passbook API provides it.
-        // ---------------------------------------
 
         prefill: {
           name: "",
@@ -441,10 +377,6 @@ export default function MyPassbook() {
         // ---------------------------------------
         // ADDITIONAL INFORMATION
         // ---------------------------------------
-        //
-        // These values are sent as notes with
-        // the Razorpay order.
-        // ---------------------------------------
 
         notes: {
           rid: String(rid),
@@ -455,69 +387,31 @@ export default function MyPassbook() {
         // =======================================
         // PAYMENT SUCCESS
         // =======================================
-        //
-        // This function runs after Razorpay
-        // successfully completes the payment.
-        //
-        // We then send the payment details to
-        // our Spring Boot backend.
-        // =======================================
-
-        handler: async function (paymentResponse) {
-          console.log("Razorpay Payment Response:", paymentResponse);
-
-          // Your existing verification code
-          // should remain here.
-        },
-
-        // =======================================
-        // CHECKOUT CLOSED
-        // =======================================
-
-        modal: {
-          ondismiss: function () {
-            console.log("Razorpay Checkout closed.");
-
-            setProcessing(false);
-          },
-        },
-        // ---------------------------------------
-        // NOTES
-        // ---------------------------------------
-
-        notes: {
-          rid: String(rid),
-          purpose: "RD_INSTALLMENT",
-        },
-        // ---------------------------------------
-        // PAYMENT SUCCESS
-        // ---------------------------------------
 
         handler: async function (paymentResponse) {
           console.log("Razorpay Payment Response:", paymentResponse);
 
           try {
-            // -----------------------------------------
-            // GET JWT TOKEN
-            // -----------------------------------------
-
+            // Get JWT token
             const token = localStorage.getItem("token");
 
             // -----------------------------------------
             // SEND PAYMENT DETAILS TO BACKEND
             // -----------------------------------------
-            //
-            // Backend verifies:
-            // 1. razorpay_order_id
-            // 2. razorpay_payment_id
-            // 3. razorpay_signature
-            //
-            // Only after successful verification will
-            // the installment be saved in the passbook.
-            // -----------------------------------------
 
-            const verifyResponse = await axios.post(
-              `http://localhost:8080/payment/verify/${rid}`,
+            /*
+             * Backend verifies:
+             *
+             * 1. razorpay_order_id
+             * 2. razorpay_payment_id
+             * 3. razorpay_signature
+             *
+             * Only after successful verification
+             * will the installment be saved.
+             */
+
+            const verifyResponse = await api.post(
+              `/payment/verify/${rid}`,
               null,
               {
                 params: {
@@ -542,8 +436,10 @@ export default function MyPassbook() {
 
             alert(verifyResponse.data);
 
-            // Refresh passbook and loan eligibility
+            // Refresh passbook
             await fetchPassbook();
+
+            // Refresh loan eligibility
             await fetchLoanEligibility();
           } catch (error) {
             console.log("Payment Verification Error:", error);
@@ -558,9 +454,9 @@ export default function MyPassbook() {
           }
         },
 
-        // ---------------------------------------
-        // CHECKOUT MODAL CLOSED
-        // ---------------------------------------
+        // =======================================
+        // CHECKOUT CLOSED
+        // =======================================
 
         modal: {
           ondismiss: function () {
@@ -658,12 +554,13 @@ export default function MyPassbook() {
       // Get JWT token
       const token = localStorage.getItem("token");
 
-      // Early withdrawal API
-      const response = await axios.post(
-        `http://localhost:8080/installment/withdraw/${rid}`,
+      // -----------------------------------------
+      // EARLY WITHDRAWAL API
+      // -----------------------------------------
 
+      const response = await api.post(
+        `/installment/withdraw/${rid}`,
         {},
-
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -673,14 +570,6 @@ export default function MyPassbook() {
 
       // =========================================
       // WITHDRAWAL SUCCESS
-      // =========================================
-      //
-      // Backend returns the calculated:
-      // Principal Paid
-      // Withdrawal Amount = 50%
-      //
-      // Store the message so we can show it
-      // clearly on the page for the project demo.
       // =========================================
 
       setWithdrawalMessage(response.data);

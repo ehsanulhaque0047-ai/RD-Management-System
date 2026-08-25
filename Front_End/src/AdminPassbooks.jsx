@@ -1,5 +1,8 @@
 import { useState } from "react";
-import axios from "axios";
+
+// Central Axios configuration
+// Backend URL comes from the .env file
+import api from "./api/axiosConfig";
 
 export default function AdminPassbooks() {
   // =========================================
@@ -25,14 +28,12 @@ export default function AdminPassbooks() {
       const token = localStorage.getItem("token");
 
       // Call ADMIN - View All Passbooks API
-      const response = await axios.get(
-        "http://localhost:8080/admin/passbooks",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      // Base URL is automatically taken from .env
+      const response = await api.get("/admin/passbooks", {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       console.log("All Passbooks:", response.data);
 
@@ -44,8 +45,10 @@ export default function AdminPassbooks() {
     } catch (error) {
       console.log("View All Passbooks Error:", error);
 
+      // Clear table
       setPassbooks([]);
 
+      // Show error
       setError("Unable to load passbooks.");
     }
   };
@@ -67,14 +70,12 @@ export default function AdminPassbooks() {
       const token = localStorage.getItem("token");
 
       // Call ADMIN - Passbook By RID API
-      const response = await axios.get(
-        `http://localhost:8080/admin/passbook/${rid}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      // Base URL is automatically taken from .env
+      const response = await api.get(`/admin/passbook/${rid}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       console.log("Customer Passbook:", response.data);
 
@@ -86,8 +87,10 @@ export default function AdminPassbooks() {
     } catch (error) {
       console.log("Customer Passbook Error:", error);
 
+      // Clear table
       setPassbooks([]);
 
+      // Show error
       setError("Unable to find customer passbook.");
     }
   };

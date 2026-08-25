@@ -1,5 +1,15 @@
 import { useState } from "react";
-import axios from "axios";
+
+// =========================================
+// CENTRAL AXIOS CONFIGURATION
+// =========================================
+// We no longer use:
+// import axios from "axios";
+//
+// Instead, api comes from axiosConfig.js.
+// The backend URL is taken from the .env file.
+import api from "./api/axiosConfig";
+
 import "./Rdapi.css";
 
 import Form from "react-bootstrap/Form";
@@ -66,23 +76,39 @@ export default function Rdapi() {
     setMessage("");
     setError("");
 
+    // =========================
     // Mobile validation
+    // =========================
+
     if (!/^\d{10}$/.test(mob)) {
       setError("Mobile number must be exactly 10 digits.");
+
       return;
     }
 
+    // =========================
     // Password validation
+    // =========================
+
     if (password !== confirmPassword) {
       setError("Password and Confirm Password do not match.");
+
       return;
     }
 
+    // =========================
     // Agreement validation
+    // =========================
+
     if (!agree) {
       setError("Please accept the Terms & Conditions.");
+
       return;
     }
+
+    // =========================
+    // CUSTOMER DATA
+    // =========================
 
     const customerData = {
       name: name,
@@ -112,18 +138,38 @@ export default function Rdapi() {
     console.log("Sending data:", customerData);
 
     try {
-      const response = await axios.post(
-        "http://localhost:8080/save",
-        customerData,
-      );
+      // =========================================
+      // SEND DATA TO SPRING BOOT BACKEND
+      // =========================================
+      //
+      // Before:
+      //
+      // axios.post("http://localhost:8080/save")
+      //
+      // Now:
+      //
+      // api.post("/save")
+      //
+      // axiosConfig.js automatically adds
+      // the Render backend base URL from .env.
+      // =========================================
+
+      const response = await api.post("/save", customerData);
 
       console.log("Server response:", response.data);
+
+      // =========================
+      // SUCCESS MESSAGE
+      // =========================
 
       setMessage(
         "RD account created successfully. Customer USER account has been created.",
       );
 
-      // Clear form
+      // =========================
+      // CLEAR FORM
+      // =========================
+
       setName("");
       setMob("");
       setDob("");
@@ -149,6 +195,10 @@ export default function Rdapi() {
     } catch (err) {
       console.log("Axios Error:", err);
 
+      // =========================
+      // BACKEND ERROR
+      // =========================
+
       if (err.response) {
         console.log("Backend error:", err.response.data);
 
@@ -158,19 +208,32 @@ export default function Rdapi() {
             : "Failed to create RD account.",
         );
       } else {
+        // No response means frontend
+        // could not connect to backend
+
         setError("Unable to connect to the Spring Boot server.");
       }
     }
   };
 
+  // =========================================
+  // UI
+  // =========================================
+
   return (
     <div className="container mt-4">
       <h2 className="text-center mb-4">Recurring Deposit Registration</h2>
 
-      {/* SUCCESS */}
+      {/* ========================= */}
+      {/* SUCCESS MESSAGE */}
+      {/* ========================= */}
+
       {message && <div className="alert alert-success">{message}</div>}
 
-      {/* ERROR */}
+      {/* ========================= */}
+      {/* ERROR MESSAGE */}
+      {/* ========================= */}
+
       {error && <div className="alert alert-danger">{error}</div>}
 
       <Form onSubmit={submitForm}>
@@ -181,6 +244,7 @@ export default function Rdapi() {
 
           <div className="col-12">
             <h4>Customer Details</h4>
+
             <hr />
           </div>
 
@@ -211,6 +275,7 @@ export default function Rdapi() {
               maxLength={10}
               onChange={(e) => {
                 const value = e.target.value.replace(/\D/g, "");
+
                 setMob(value);
               }}
               required
@@ -245,8 +310,11 @@ export default function Rdapi() {
               required
             >
               <option value="">Select Gender</option>
+
               <option value="Male">Male</option>
+
               <option value="Female">Female</option>
+
               <option value="Other">Other</option>
             </Form.Select>
           </div>
@@ -314,6 +382,7 @@ export default function Rdapi() {
 
           <div className="col-12 mt-3">
             <h4>KYC Details</h4>
+
             <hr />
           </div>
 
@@ -351,6 +420,7 @@ export default function Rdapi() {
 
           <div className="col-12 mt-3">
             <h4>Nominee Details</h4>
+
             <hr />
           </div>
 
@@ -416,6 +486,7 @@ export default function Rdapi() {
 
           <div className="col-12 mt-3">
             <h4>Customer Login Details</h4>
+
             <hr />
           </div>
 

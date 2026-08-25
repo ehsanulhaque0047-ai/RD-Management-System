@@ -1,32 +1,62 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+
+// Central Axios configuration
+// Backend URL comes from the .env file
+import api from "./api/axiosConfig";
 
 export default function MyRdDetails() {
+  // =========================================
+  // STATE
+  // =========================================
+
+  // Stores the customer's RD details
   const [rdDetails, setRdDetails] = useState(null);
+
+  // Stores error message
   const [error, setError] = useState("");
+
+  // =========================================
+  // LOAD RD DETAILS WHEN PAGE OPENS
+  // =========================================
 
   useEffect(() => {
     fetchRdDetails();
   }, []);
 
+  // =========================================
+  // GET CUSTOMER RD DETAILS
+  // =========================================
+
   const fetchRdDetails = async () => {
     try {
+      // Get JWT token from browser storage
       const token = localStorage.getItem("token");
 
-      const response = await axios.get("http://localhost:8080/customer/rd", {
+      // Call Spring Boot RD details API
+      // The base URL comes from axiosConfig.js
+      const response = await api.get("/customer/rd", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
+      // Display response in browser console
       console.log("My RD Details:", response.data);
 
+      // Store RD details
       setRdDetails(response.data);
     } catch (error) {
+      // Display error in console
       console.log(error);
+
+      // Display error message on page
       setError("Unable to load RD details.");
     }
   };
+
+  // =========================================
+  // ERROR SCREEN
+  // =========================================
 
   if (error) {
     return (
@@ -36,6 +66,10 @@ export default function MyRdDetails() {
     );
   }
 
+  // =========================================
+  // LOADING SCREEN
+  // =========================================
+
   if (!rdDetails) {
     return (
       <div className="container mt-5">
@@ -43,6 +77,10 @@ export default function MyRdDetails() {
       </div>
     );
   }
+
+  // =========================================
+  // MAIN UI
+  // =========================================
 
   return (
     <div className="container mt-5">

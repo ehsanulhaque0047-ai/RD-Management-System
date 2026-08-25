@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+
+// Central Axios configuration
+// Backend URL comes from .env
+import api from "./api/axiosConfig";
 
 export default function AdminCustomers() {
+  // =========================================
+  // STATE
+  // =========================================
+
+  // Store all customers
   const [customers, setCustomers] = useState([]);
 
+  // Store currently selected customer
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
+  // Store error message
   const [error, setError] = useState("");
 
+  // Get JWT token from browser storage
   const token = localStorage.getItem("token");
 
   // =========================================
@@ -16,13 +27,18 @@ export default function AdminCustomers() {
 
   const fetchCustomers = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/all", {
+      // Call Spring Boot backend through central Axios
+      // Base URL comes from .env
+      const response = await api.get("/all", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
+      // Store customers
       setCustomers(response.data);
+
+      // Clear previous error
       setError("");
     } catch (error) {
       console.log(error);
@@ -31,7 +47,10 @@ export default function AdminCustomers() {
     }
   };
 
-  // Load customers when page opens
+  // =========================================
+  // LOAD CUSTOMERS WHEN PAGE OPENS
+  // =========================================
+
   useEffect(() => {
     fetchCustomers();
   }, []);
@@ -53,6 +72,7 @@ export default function AdminCustomers() {
 
     if (customer) {
       setSelectedCustomer(customer);
+
       setError("");
     } else {
       setSelectedCustomer(null);
@@ -75,7 +95,8 @@ export default function AdminCustomers() {
     }
 
     try {
-      await axios.delete(`http://localhost:8080/delete/${rid}`, {
+      // Delete customer using central Axios
+      await api.delete(`/delete/${rid}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -83,8 +104,10 @@ export default function AdminCustomers() {
 
       alert("Customer deleted successfully.");
 
+      // Clear selected customer
       setSelectedCustomer(null);
 
+      // Refresh customer list
       fetchCustomers();
     } catch (error) {
       console.log(error);
@@ -106,19 +129,17 @@ export default function AdminCustomers() {
 
   const handleUpdate = async () => {
     try {
-      await axios.put(
-        `http://localhost:8080/update/${selectedCustomer.rid}`,
-        selectedCustomer,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
+      // Update customer using central Axios
+      await api.put(`/update/${selectedCustomer.rid}`, selectedCustomer, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
         },
-      );
+      });
 
       alert("Customer updated successfully.");
 
+      // Refresh customer list
       fetchCustomers();
     } catch (error) {
       console.log(error);
@@ -127,11 +148,17 @@ export default function AdminCustomers() {
     }
   };
 
+  // =========================================
+  // MAIN UI
+  // =========================================
+
   return (
     <div className="container mt-5">
       <h1 className="text-center mb-4">Customer Management</h1>
 
+      {/* ========================================= */}
       {/* ERROR */}
+      {/* ========================================= */}
 
       {error && <div className="alert alert-danger">{error}</div>}
 
@@ -149,9 +176,13 @@ export default function AdminCustomers() {
                 <thead>
                   <tr>
                     <th>RID</th>
+
                     <th>Name</th>
+
                     <th>Mobile</th>
+
                     <th>RD Amount</th>
+
                     <th>Action</th>
                   </tr>
                 </thead>
