@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import "./AdminCustomer.css";
+import "./adminCustomer.css";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
