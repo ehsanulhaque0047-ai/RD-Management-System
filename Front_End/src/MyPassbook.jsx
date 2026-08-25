@@ -246,8 +246,17 @@ export default function MyPassbook() {
 
       let order = response.data;
 
+      // Backend normally returns a Razorpay order object.
+      // If it returns JSON as text, parse it safely.
+      // If it returns plain text, show that text instead of
+      // producing an "Unexpected token" JSON parsing error.
+
       if (typeof order === "string") {
-        order = JSON.parse(order);
+        try {
+          order = JSON.parse(order);
+        } catch {
+          throw new Error(order);
+        }
       }
 
       // -----------------------------------------
@@ -274,6 +283,21 @@ export default function MyPassbook() {
         throw new Error("Razorpay Checkout script is not loaded.");
       }
 
+      // -----------------------------------------
+      // CHECK FRONTEND RAZORPAY KEY
+      // -----------------------------------------
+
+      // Only the PUBLIC Razorpay Key ID is used here.
+      // The Razorpay Secret MUST remain on the Spring Boot backend.
+
+      const razorpayKeyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
+
+      if (!razorpayKeyId) {
+        throw new Error(
+          "Razorpay Key ID is missing. Configure VITE_RAZORPAY_KEY_ID in the React environment.",
+        );
+      }
+
       // =========================================
       // STEP 2
       // RAZORPAY CHECKOUT OPTIONS
@@ -288,7 +312,7 @@ export default function MyPassbook() {
         // NEVER put the Razorpay SECRET here.
         // Secret remains inside Spring Boot.
 
-        key: "rzp_test_TTpjYYOsenltL9",
+        key: razorpayKeyId,
 
         // ---------------------------------------
         // AMOUNT
