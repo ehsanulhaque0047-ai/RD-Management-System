@@ -1,12 +1,10 @@
- package com.Db.connect.config;
+package com.Db.connect.config;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.Db.connect.JPARepository.RdRepo;
-import com.Db.connect.Rd_user.Rdusers;
 import com.Db.connect.authuser.entity.AppUser;
 import com.Db.connect.authuser.entity.Role;
 import com.Db.connect.authuser.repository.AppUserRepository;
@@ -17,26 +15,48 @@ public class AdminDataInitializer {
     @Bean
     CommandLineRunner createAdmin(
             AppUserRepository appUserRepository,
-            RdRepo rdRepo,
             PasswordEncoder passwordEncoder) {
 
         return args -> {
 
-            AppUser admin;
-
+            /*
+             * Check whether an ADMIN user already exists.
+             *
+             * If admin exists:
+             * - Update its role to ADMIN
+             * - Update its password
+             *
+             * If admin does not exist:
+             * - Create a new ADMIN
+             */
             var existingAdmin =
                     appUserRepository.findByUsername("admin");
 
+            AppUser admin;
+
+            // =====================================================
+            // ADMIN ALREADY EXISTS
+            // =====================================================
             if (existingAdmin.isPresent()) {
 
-                // Admin already exists
                 admin = existingAdmin.get();
 
+                // Make sure the user has ADMIN role
                 admin.setRole(Role.ADMIN);
+
+                // Set/refresh the encrypted admin password
                 admin.setPassword(
                         passwordEncoder.encode("Admin@123")
                 );
 
+                /*
+                 * ADMIN does NOT need an RD customer.
+                 *
+                 * Therefore we do NOT set rdUser here.
+                 */
+                admin.setRdUser(null);
+
+                // Save the updated ADMIN
                 appUserRepository.save(admin);
 
                 System.out.println("=================================");
@@ -46,29 +66,41 @@ public class AdminDataInitializer {
                 System.out.println("Role: ADMIN");
                 System.out.println("=================================");
 
-            } else {
+            }
 
-                // Create new admin
-                Rdusers rdUser = rdRepo.findAll()
-                        .stream()
-                        .findFirst()
-                        .orElseThrow(() ->
-                                new RuntimeException(
-                                        "No RD customer found"
-                                ));
+            // =====================================================
+            // ADMIN DOES NOT EXIST
+            // =====================================================
+            else {
 
+                // Create a new AppUser object
                 admin = new AppUser();
 
+                // Set ADMIN username
                 admin.setUsername("admin");
 
+                /*
+                 * PasswordEncoder converts the plain password
+                 * into a secure encrypted password before storing it.
+                 */
                 admin.setPassword(
                         passwordEncoder.encode("Admin@123")
                 );
 
+                // Give this user ADMIN role
                 admin.setRole(Role.ADMIN);
 
-                admin.setRdUser(rdUser);
+                /*
+                 * ADMIN is not an RD customer.
+                 *
+                 * Therefore rdUser remains null.
+                 *
+                 * This allows the application to start even when
+                 * the Render PostgreSQL database is completely empty.
+                 */
+                admin.setRdUser(null);
 
+                // Save ADMIN into app_users table
                 appUserRepository.save(admin);
 
                 System.out.println("=================================");

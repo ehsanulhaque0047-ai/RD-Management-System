@@ -42,9 +42,8 @@ private Role role;
 	
 	
 
-@NotNull(message = "RD User is required")
 @OneToOne
-@JoinColumn(name = "rid")
+@JoinColumn(name = "rid", nullable = true)
 private Rdusers rdUser;
 	
 	
